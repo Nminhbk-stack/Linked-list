@@ -1,0 +1,110 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+
+struct node{
+    int data;
+    node *next;
+};
+
+node *MakeNode(int x){  // tao node moi
+    node *newNode = new node; // cap phat dong
+    newNode->data = x;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void duyet(node *head){   // duyet danh sach
+    while(head != NULL){
+        cout << head->data << " ";
+        head = head->next;
+    }
+    cout << endl;
+}
+
+void themdau1(node *&head, int x){
+    node *newNode = MakeNode(x);
+    newNode->next = head;
+    head = newNode;
+}
+
+int sz(node *head){
+    int cnt = 0;
+    while(head != NULL){
+        ++cnt;
+        head = head->next;
+    }
+    return cnt;
+}
+
+void themcuoi1(node *&head, int x){
+    node *newNode = MakeNode(x);
+    node *tmp = head;
+    if(tmp == NULL){
+        newNode->next = head; head = newNode;
+        return;
+    }
+    while(tmp->next != NULL){
+        tmp = tmp->next;
+    }
+    tmp->next = newNode;
+}
+
+void themgiua(node *&head, int x, int k){
+    if(k < 1 || k > sz(head) + 1) return;
+    node *newNode = MakeNode(x);
+    node *tmp = head;
+    for(int i = 1; i <= k-2; i++){
+        tmp = tmp->next;
+    }
+    newNode->next = tmp->next;
+    tmp->next = newNode;
+
+}
+
+void xoadau(node *&head){
+    if(head == NULL) return; 
+    node *tmp = head; 
+    head = head->next; 
+    delete tmp;
+}
+
+void xoacuoi(node *&head){
+    if(head == NULL) return; 
+        node *tmp = head; 
+    
+    if(head->next == NULL){
+        head = NULL; 
+        delete tmp;
+    }
+    while(tmp->next->next != NULL){
+        tmp = tmp->next;
+    }
+    node *xoa = tmp->next; 
+    tmp->next = NULL; 
+    delete xoa;
+}
+
+void xoagiua(node *&head, int k){
+    if(k < 1 || k > sz(head) + 1) return; 
+    node *tmp = head; 
+    for(int i = 1; i <= k-2){
+        tmp = tmp->next; 
+    }
+    node *knode = tmp->next;
+    tmp->next = knode->next; 
+    delete knode;
+
+}
+
+int main(){
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+
+
+
+
+    return 0;
+}
